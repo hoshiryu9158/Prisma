@@ -255,7 +255,7 @@ function update(time, delta) {
         Phaser.Input.Keyboard.JustDown(keys.attack) &&
         time - lastAttack >= ATTACK_COOLDOWN
     ) {
-        fireBullet(time);
+        fireBullet(this, time);
     }
 
     // 탄환 이동
@@ -329,22 +329,19 @@ function update(time, delta) {
     }
 }
 
-function fireBullet(time) {
+function fireBullet(scene, time) {
     lastAttack = time;
 
-    const bullet = thisSceneAddBullet();
-
-    bullet.x = player.x + facing.x * 20;
-    bullet.y = player.y + facing.y * 20;
+    const bullet = scene.add.image(
+        player.x + facing.x * 20,
+        player.y + facing.y * 20,
+        "bullet"
+    );
 
     bullet.vx = facing.x * BULLET_SPEED;
     bullet.vy = facing.y * BULLET_SPEED;
 
     bullets.push(bullet);
-}
-
-function thisSceneAddBullet() {
-    return game.scene.scenes[0].add.image(0, 0, "bullet");
 }
 
 function thisTimeOut(monster) {
